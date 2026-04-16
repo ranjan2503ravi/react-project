@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>App</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    button { margin: 10px; padding: 10px; }
+    input { padding: 8px; margin: 10px; }
+    .box { height: 1500px; }
+    .highlight { outline: 2px solid red; }
+  </style>
+</head>
+<body>
+
+<h2>Test App</h2>
+
+<button>Submit</button>
+<button>Cancel</button>
+
+<input type="text" placeholder="Type here..." />
+
+<div class="box"></div>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const el = e.target;
+    if (el.tagName === "BODY") return;
+
+    el.classList.add("highlight");
+    setTimeout(() => el.classList.remove("highlight"), 400);
+
+    window.parent.postMessage({
+      type: "click",
+      details: {
+        tag: el.tagName,
+        text: el.innerText || ""
+      }
+    }, "*");
+  });
+
+  document.addEventListener("input", (e) => {
+    window.parent.postMessage({
+      type: "input",
+      details: {
+        tag: e.target.tagName,
+        value: e.target.value
+      }
+    }, "*");
+  });
+
+  window.addEventListener("scroll", () => {
+    window.parent.postMessage({
+      type: "scroll",
+      details: {
+        scrollY: window.scrollY
+      }
+    }, "*");
+  });
+</script>
+
+</body>
+</html>
