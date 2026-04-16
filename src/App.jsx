@@ -5,10 +5,8 @@ import JsonView from "./components/JsonView";
 const App = () => {
   return (
     <div className="flex h-screen">
-
       <IframeView />
       <JsonView />
-
     </div>
   );
 };
